@@ -1,0 +1,16 @@
+{
+  "name": "tab-calm",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Trust-first MV3 tab hibernator for Chrome/Edge (DevOps console wedge).",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "lint": "node --check src/background.js src/rules.js",
+    "check:floor": "node scripts/floor-guard.mjs",
+    "check:manifest": "node scripts/check-manifest-permissions.mjs",
+    "check:fast": "npm run lint && npm run check:manifest && npm run check:floor",
+    "check:task": "npm run check:fast && npm test",
+    "check": "npm run check:task"
+  }
+}

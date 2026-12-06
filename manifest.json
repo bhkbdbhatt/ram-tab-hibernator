@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Tab Calm",
+  "version": "0.1.0",
+  "description": "Calm heavy console tabs. Hibernate inactive tabs by preset rules with safe restore.",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "tabs",
+    "storage",
+    "alarms"
+  ],
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Tab Calm - calm inactive tabs",
+    "default_popup": "popup/popup.html"
+  },
+  "options_page": "options/options.html"
+}

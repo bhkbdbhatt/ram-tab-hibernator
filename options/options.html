@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tab Calm Settings</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header>
+        <p class="eyebrow">Tab Calm</p>
+        <h1>Settings</h1>
+        <p class="sub">Trust-first defaults. Tab Calm only auto-hibernates known console tabs and never discards active, pinned, or audio tabs.</p>
+      </header>
+
+      <section class="card">
+        <label class="row">
+          <span>
+            <strong>Enable auto-hibernation</strong>
+            <span class="hint">Runs a local check every minute.</span>
+          </span>
+          <input id="enabled" type="checkbox" />
+        </label>
+
+        <label class="row">
+          <span>
+            <strong>Inactivity threshold (minutes)</strong>
+            <span class="hint">Console tabs idle longer than this may be hibernated.</span>
+          </span>
+          <input id="inactivityMinutes" type="number" min="1" max="240" step="1" />
+        </label>
+
+        <label class="row">
+          <span>
+            <strong>Console preset</strong>
+            <span class="hint">GCP, AWS, Azure, Jira/Atlassian, GitHub, Grafana.</span>
+          </span>
+          <input id="presetConsoles" type="checkbox" />
+        </label>
+      </section>
+
+      <section class="card">
+        <h2>Never discard (one domain per line)</h2>
+        <p class="hint">Protected by default: Gmail, Google Meet, Google Docs.</p>
+        <textarea id="neverDiscard" rows="6" spellcheck="false" placeholder="mail.google.com&#10;meet.google.com"></textarea>
+      </section>
+
+      <div class="actions">
+        <button id="save" class="primary" type="button">Save settings</button>
+        <span id="status" class="status" role="status" aria-live="polite"></span>
+      </div>
+
+      <p class="footnote">Impact is shown as tabs hibernated (no exact RAM/MB claims).</p>
+    </main>
+    <script src="options.js" type="module"></script>
+  </body>
+</html>

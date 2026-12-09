@@ -5,6 +5,8 @@
   "description": "Trust-first MV3 tab hibernator for Chrome/Edge (DevOps console wedge).",
   "type": "module",
   "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 3000",
+    "build": "vite build",
     "test": "node --test",
     "lint": "node --check src/background.js src/rules.js",
     "check:floor": "node scripts/floor-guard.mjs",
@@ -12,5 +14,17 @@
     "check:fast": "npm run lint && npm run check:manifest && npm run check:floor",
     "check:task": "npm run check:fast && npm test",
     "check": "npm run check:task"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "lucide-react": "^1.89.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
   }
 }

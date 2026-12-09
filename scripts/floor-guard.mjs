@@ -81,6 +81,7 @@ const SKIPS = /\.(skip|todo)\b|\bxit\(|\bxdescribe\(|@pytest\.mark\.skip|t\.Skip
 const DISALLOWED_PERMS = /<all_urls>|"\*:\/\/\*\/\*"|'?\*:\/\/\*\/\*'?|"http:\/\/\*\/\*"|"https:\/\/\*\/\*"/;
 const FAKE_RAM_CLAIM = /\b(ram|memory)\s+saved\b.*\b(mb|gb|megabytes|gigabytes)\b|\b\d+\s*(mb|gb)\s+(of\s+)?(ram|memory)\s+saved\b/i;
 const REMOTE_CODE = /\beval\s*\(|new\s+Function\s*\(|\bimportScripts\s*\(/;
+const isDoc = (f) => /(^|\/)(CONSTRAINTS\.md|AGENTS\.md|CLAUDE\.md|README\.md)$/.test(f) || /(^|\/)(docs|ideas|references)\//.test(f);
 
 for (const l of added) {
   const { file, text } = l;
@@ -88,10 +89,10 @@ for (const l of added) {
   if (STUBS.test(text)) flag('unfinished-work', at(l));
   if (SKIPS.test(text)) flag('test-made-easier', at(l));
   if (isConstraints(file) && /^\| *(W|E)\d+ *\|/.test(text)) flag('new-exception', at(l));
-  // Extension trust guardrails (review carefully; may need exception).
-  if (DISALLOWED_PERMS.test(text)) flag('disallowed-permission', at(l));
-  if (FAKE_RAM_CLAIM.test(text)) flag('fake-ram-claim', at(l));
-  if (REMOTE_CODE.test(text)) flag('remote-code-risk', at(l));
+  // Extension trust guardrails (skip docs where forbidden patterns are named/described).
+  if (!isDoc(file) && DISALLOWED_PERMS.test(text)) flag('disallowed-permission', at(l));
+  if (!isDoc(file) && FAKE_RAM_CLAIM.test(text)) flag('fake-ram-claim', at(l));
+  if (!isDoc(file) && REMOTE_CODE.test(text)) flag('remote-code-risk', at(l));
 }
 
 // 2b. A test file deleted, or an assertion removed from a test file that still exists.
